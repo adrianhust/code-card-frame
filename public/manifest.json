@@ -1,0 +1,22 @@
+{
+  "name": "Indie Tools Suite", 
+  "short_name": "iTools", 
+  "description": "A collection of helpful tools for developers and designers.",
+  "icons": [
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#1F2937",
+  "background_color": "#F3F4F6" 
+}

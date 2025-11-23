@@ -1,29 +1,36 @@
 import { Inter } from "next/font/google";
-import "./globals.css"; // 👈 这里引入全局样式，包括 Tailwind
+import "./globals.css";
+// 使用 @/components/Header 别名导入，需要 jsconfig.json 支持
+import Header from "../components/Header"; 
 
-// 加载 Google 字体 (可选，但推荐)
-const inter = Inter({ subsets: ["latin"] });
+// 定义 Inter 字体实例 (修复 ReferenceError)
+const inter = Inter({ subsets: ["latin"] }); 
 
-// --- SEO 配置 (Indie Hacker 必做) ---
 export const metadata = {
-  title: "CodeCard - 生成高颜值代码卡片",
-  description: "专为独立开发者设计的代码分享工具。几秒钟将代码转化为精美的社交媒体图片。",
-  keywords: ["代码截图", "代码美化", "Code Snippet", "Developer Tools"],
-  openGraph: {
-    title: "CodeCard - 生成高颜值代码卡片",
-    description: "让你的代码分享脱颖而出。",
-    type: "website",
+  title: "Indie Tools - 独立开发者工具套件",
+  description: "一个包含代码卡片、照片圆角等实用小工具的集合。",
+  
+  // PWA 配置
+  manifest: "/manifest.json", 
+  icons: {
+    apple: "/icon-192x192.png", 
   },
+  
+  keywords: ["独立开发", "代码工具", "图片美化", "PWA"],
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="zh-CN">
+      {/* 应用 Inter 字体和全局背景色 */}
       <body className={`${inter.className} bg-gray-50`}>
-        {/* children 代表了 page.js 的内容。
-           Next.js 会自动把页面内容注入到这里。
-        */}
-        {children}
+        {/* 通用头部导航栏 */}
+        <Header />
+        
+        {/* 页面内容 */}
+        <main className="pt-4 pb-12">
+          {children}
+        </main>
       </body>
     </html>
   );
